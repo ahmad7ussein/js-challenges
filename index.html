@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جميع التحديات - JS Challenges</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .controls {
+      padding: 20px 30px;
+      background: #f8f9fa;
+      border-bottom: 2px solid #e9ecef;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+      transform: translateY(-2px);
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .challenge-card {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .challenge-card:hover {
+      border-color: #667eea;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+    }
+
+    .challenge-card.active {
+      border-color: #28a745;
+      background: #d4edda;
+    }
+
+    .challenge-card h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    .challenge-card .output {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      min-height: 50px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      border: 1px solid #dee2e6;
+      color: #495057;
+    }
+
+    .challenge-card .output.empty {
+      color: #adb5bd;
+      font-style: italic;
+    }
+
+    .stats {
+      padding: 15px 30px;
+      background: #e9ecef;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-item span {
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .stat-item .badge {
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .challenges-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 1.8em;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 جميع التحديات JavaScript</h1>
+      <p>40 تحدياً برمجياً لتعلم JavaScript</p>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="runAllChallenges()">▶️ تشغيل الكل</button>
+      <button class="btn btn-secondary" onclick="clearAll()">🗑️ مسح الكل</button>
+      <button class="btn btn-success" onclick="openAllPages()">🔗 فتح جميع الصفحات</button>
+      <button class="btn btn-secondary" onclick="copyAllLinks()">📋 نسخ جميع الروابط</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span>إجمالي التحديات:</span>
+        <span class="badge">40</span>
+      </div>
+      <div class="stat-item">
+        <span>تم التنفيذ:</span>
+        <span class="badge" id="completedCount">0</span>
+      </div>
+    </div>
+
+    <div class="challenges-grid" id="challengesGrid"></div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    // بيانات جميع التحديات مع الدوال والمعاملات
+    const challenges = [
+      { num: 1, func: () => statusByAge(12) },
+      { num: 2, func: () => truthyFalsyDemo(0) },
+      { num: 3, func: () => signOf(-5) },
+      { num: 4, func: () => looseStrictComparison("10", 10) },
+      { num: 5, func: () => grade(85) },
+      { num: 6, func: () => tempStatus(30) },
+      { num: 7, func: () => evenOdd(7) },
+      { num: 8, func: () => canEdit({ role: "editor", active: true }) },
+      { num: 9, func: () => sumTo100() },
+      { num: 10, func: () => countdownFrom5() },
+      { num: 11, func: () => doWhileTo3() },
+      { num: 12, func: () => multiplesOf3() },
+      { num: 13, func: () => fixedLoop() },
+      { num: 14, func: () => factorial(5) },
+      { num: 15, func: () => buildHashes() },
+      { num: 16, func: () => countDivisible() },
+      { num: 17, func: () => dayType("Sat") },
+      { num: 18, func: () => monthToSeason(7) },
+      { num: 19, func: () => colorAction("green") },
+      { num: 20, func: () => handleCommand("pause") },
+      { num: 21, func: () => add(3, 4) },
+      { num: 22, func: () => greet("Nader") },
+      { num: 23, func: () => delayedMsg() },
+      { num: 24, func: () => hoistingDemo() },
+      { num: 25, func: () => isEven(4) },
+      { num: 26, func: () => pow(5) },
+      { num: 27, func: () => formatName("Alice", "Cooper") },
+      { num: 28, func: () => safeDivide(10, 0) },
+      { num: 29, func: () => applyDiscount(200, 50) },
+      { num: 30, func: () => repeatText("Hi", 3) },
+      { num: 31, func: () => book },
+      { num: 32, func: () => modifyBookPages() },
+      { num: 33, func: () => fullName({ first: "Nader", last: "Hantash" }) },
+      { num: 34, func: () => updateAge({ name: "Lina", age: 25 }) },
+      { num: 35, func: () => toggleTheme({ theme: "light" }) },
+      { num: 36, func: () => modifyNums() },
+      { num: 37, func: () => sortLetters() },
+      { num: 38, func: () => sortNumbers() },
+      { num: 39, func: () => addBlue() },
+      { num: 40, func: () => removeCities() }
+    ];
+
+    // إنشاء البطاقات للتحديات
+    function createChallengeCards() {
+      const grid = document.getElementById('challengesGrid');
+      grid.innerHTML = '';
+
+      challenges.forEach(challenge => {
+        const card = document.createElement('div');
+        card.className = 'challenge-card';
+        card.id = `challenge-${challenge.num}`;
+        card.innerHTML = `
+          <h3>التحدي ${challenge.num}</h3>
+          <div class="output empty" id="output-${challenge.num}">لم يتم التنفيذ بعد</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // عرض النتيجة
+    function showResult(challengeNum, result) {
+      const output = document.getElementById(`output-${challengeNum}`);
+      const card = document.getElementById(`challenge-${challengeNum}`);
+      
+      if (output) {
+        const formatted = typeof result === 'object' ? JSON.stringify(result, null, 2) : String(result);
+        output.textContent = formatted;
+        output.classList.remove('empty');
+      }
+      
+      if (card) {
+        card.classList.add('active');
+      }
+    }
+
+    // تشغيل تحدٍ واحد
+    function runChallenge(challengeNum) {
+      const challenge = challenges.find(c => c.num === challengeNum);
+      if (!challenge) return;
+
+      try {
+        const result = challenge.func();
+        showResult(challengeNum, result);
+        updateStats();
+      } catch (error) {
+        showResult(challengeNum, `خطأ: ${error.message}`);
+      }
+    }
+
+    // تشغيل جميع التحديات
+    function runAllChallenges() {
+      challenges.forEach((challenge, index) => {
+        setTimeout(() => {
+          runChallenge(challenge.num);
+        }, index * 50); // تأخير بسيط للعرض المتسلسل
+      });
+    }
+
+    // مسح جميع النتائج
+    function clearAll() {
+      challenges.forEach(challenge => {
+        const output = document.getElementById(`output-${challenge.num}`);
+        const card = document.getElementById(`challenge-${challenge.num}`);
+        
+        if (output) {
+          output.textContent = 'لم يتم التنفيذ بعد';
+          output.classList.add('empty');
+        }
+        
+        if (card) {
+          card.classList.remove('active');
+        }
+      });
+      updateStats();
+    }
+
+    // فتح جميع الصفحات في تبويبات جديدة
+    function openAllPages() {
+      // طلب تأكيد من المستخدم
+      const confirmed = confirm('هل تريد فتح جميع الصفحات الـ40 في تبويبات جديدة؟\n\nملاحظة: قد يحظر المتصفح فتح الكثير من النوافذ دفعة واحدة لأسباب أمنية.\nسيتم فتح الصفحات بشكل تدريجي.');
+      
+      if (!confirmed) return;
+      
+      let opened = 0;
+      let blocked = 0;
+      
+      // فتح الصفحات بشكل تدريجي مع تأخير أكبر
+      for (let i = 1; i <= 40; i++) {
+        setTimeout(() => {
+          try {
+            const win = window.open(`challenge-${String(i).padStart(2, '0')}.html`, '_blank');
+            if (win && !win.closed) {
+              opened++;
+            } else {
+              blocked++;
+            }
+          } catch (error) {
+            blocked++;
+            console.error(`خطأ في فتح challenge-${i}:`, error);
+          }
+          
+          // عرض رسالة في النهاية
+          if (i === 40) {
+            setTimeout(() => {
+              if (blocked > 0) {
+                alert(`تم فتح ${opened} صفحة بنجاح.\nتم حظر ${blocked} صفحة من قبل المتصفح.\n\nيمكنك فتح الصفحات المتبقية يدوياً أو استخدام زر "نسخ جميع الروابط".`);
+              } else {
+                alert(`تم فتح جميع الصفحات الـ40 بنجاح!`);
+              }
+            }, 500);
+          }
+        }, i * 300); // تأخير 300ms بين كل صفحة
+      }
+    }
+
+    // نسخ جميع الروابط إلى الحافظة
+    function copyAllLinks() {
+      const links = [];
+      for (let i = 1; i <= 40; i++) {
+        const fileName = `challenge-${String(i).padStart(2, '0')}.html`;
+        const fullUrl = window.location.origin + window.location.pathname.replace('index.html', '') + fileName;
+        links.push(`${i}. ${fullUrl}`);
+      }
+      
+      const textToCopy = links.join('\n');
+      
+      // نسخ إلى الحافظة
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert('✅ تم نسخ جميع الروابط إلى الحافظة!\n\nيمكنك الآن لصقها في ملف نصي أو فتحها يدوياً.');
+        }).catch(err => {
+          // طريقة بديلة إذا فشلت
+          fallbackCopyTextToClipboard(textToCopy);
+        });
+      } else {
+        // طريقة بديلة للمتصفحات القديمة
+        fallbackCopyTextToClipboard(textToCopy);
+      }
+    }
+
+    // طريقة بديلة للنسخ
+    function fallbackCopyTextToClipboard(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          alert('✅ تم نسخ جميع الروابط إلى الحافظة!\n\nيمكنك الآن لصقها في ملف نصي أو فتحها يدوياً.');
+        } else {
+          showLinksInModal(text);
+        }
+      } catch (err) {
+        showLinksInModal(text);
+      }
+      
+      document.body.removeChild(textArea);
+    }
+
+    // عرض الروابط في نافذة منبثقة إذا فشل النسخ
+    function showLinksInModal(text) {
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      `;
+      
+      const content = document.createElement('div');
+      content.style.cssText = `
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 80%;
+        max-height: 80%;
+        overflow: auto;
+      `;
+      
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.cssText = `
+        width: 100%;
+        height: 400px;
+        font-family: monospace;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      `;
+      
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = 'إغلاق';
+      closeBtn.className = 'btn btn-primary';
+      closeBtn.style.marginTop = '10px';
+      closeBtn.onclick = () => document.body.removeChild(modal);
+      
+      content.appendChild(document.createTextNode('انسخ الروابط التالية:'));
+      content.appendChild(document.createElement('br'));
+      content.appendChild(document.createElement('br'));
+      content.appendChild(textarea);
+      content.appendChild(document.createElement('br'));
+      content.appendChild(closeBtn);
+      modal.appendChild(content);
+      
+      document.body.appendChild(modal);
+      textarea.select();
+    }
+
+    // تحديث الإحصائيات
+    function updateStats() {
+      const completed = document.querySelectorAll('.challenge-card.active').length;
+      document.getElementById('completedCount').textContent = completed;
+    }
+
+    // إضافة حدث النقر على البطاقات
+    document.addEventListener('DOMContentLoaded', () => {
+      createChallengeCards();
+      
+      // إضافة حدث النقر على كل بطاقة
+      challenges.forEach(challenge => {
+        const card = document.getElementById(`challenge-${challenge.num}`);
+        if (card) {
+          card.addEventListener('click', () => {
+            runChallenge(challenge.num);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
+
